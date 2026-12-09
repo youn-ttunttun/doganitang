@@ -16,3 +16,18 @@
 - SMS·이메일 광고 동의는 기본 미선택입니다. 선택한 채널의 본인 연락처만 별도로 수집하며, 학부모 연락처나 일반 상담 연락처를 광고용으로 재사용하지 않습니다.
 - 연락처는 상담 종료 후 90일 이내 또는 동의 철회 시까지입니다. 철회 요청을 받으면 LMS에서 ‘광고 수신 동의 철회’를 눌러 처리합니다.
 - 이번 변경은 동의 수집·기록·철회 관리까지입니다. 실제 발송업체 연결이나 메시지 발송은 하지 않습니다. 발송 서비스 도입 시 수신거부 수단, 광고 표기, 발신자 정보, 동의 처리 통지 등도 함께 설정해야 합니다.
+
+## 학생 게스트 접수
+
+1. 분리된 홍보 DB에서 `schema.sql`, `lms-consultations.sql`, `apply-v2-validation.sql`, `privacy-v3.sql`, `payment-terms.sql`이 적용된 상태를 확인하고 `student-guest-intake.sql`을 적용합니다. 기존 운영 DB는 이미 적용된 선행 파일을 재실행하지 않습니다.
+2. 홍보 DB의 `private.student_intake_connection`에 접수 서버용 64자리 키의 SHA-256 해시만 등록합니다. 원문은 `teamlesson-web`의 `TEAMLESSON_INTAKE_RPC_TOKEN`에 두고 HMAC용 `TEAMLESSON_INTAKE_PEPPER`는 별도로 생성합니다. LMS 상담 도구는 기존 상담 토큰을 계속 사용합니다.
+3. `private.student_intake_settings`에 검토한 게스트 접근 일수와 재진행 일수를 입력합니다. `require_verified`는 기본적으로 꺼져 있어 기존 접속 경로가 동작합니다. 문자 인증 제공자 연결과 새 신청 경로 검증을 마친 뒤 프런트의 `VITE_GUEST_INTAKE_ORIGIN` 설정과 인증 강제 적용을 조율합니다. 인증 강제 적용은 `trial`·`consult`의 기존 비인증 삽입을 차단합니다.
+4. 기존 신청의 가능 시간은 비어 있을 수 있습니다. 변경한 가능 시간은 같은 `applications.id`의 `availability`에 저장합니다. 기존 상담 보관 정책은 `consultation-retention.sql`이 담당합니다. 별도 게스트 접근 만료, 재진행 기한과 추가 파기 운영은 실제 적용 전에 함께 검토합니다.
+
+## 시범 매칭과 채팅
+
+격리 환경에서 `student-guest-intake.sql` 다음에 `trial-matching.sql`을 적용합니다. LMS 운영자 전용 조회·배정은 기존 상담 연결키를 씁니다. 튜터 포털 조회·메시지용 키의 SHA-256 해시를 `private.trial_tutor_connection`에 등록하고 원문은 포털 서버의 `TEAMLESSON_TRIAL_TUTOR_RPC_TOKEN`에 둡니다. 게스트와 채팅은 기존 게스트의 권한에 연결되며 원본 삭제 시 관련 배정·채팅·요청도 같은 외래 키 경로로 삭제됩니다.
+
+## 유료 시범수업 안내
+
+홍보 메인과 신청서에는 1회 40분·28,000원에 시범 수업 첫 단계의 자체 진단 비용이 포함된다고 표시합니다. 운영 변경·취소·환불 문구는 미정입니다. `trial-booking.sql`은 5단계 SQL 다음에 적용합니다. 실제 입금을 받을 운영 버전은 확정된 변경·취소·환불과 실입금 안내를 `private.trial_payment_policies`에 함께 등록합니다. 공개 가격·환불 조회는 가격과 문구만 반환합니다. 확정 전에는 개발 환경의 예시 설정으로만 예약과 수납을 확인합니다.

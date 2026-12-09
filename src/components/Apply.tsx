@@ -166,9 +166,9 @@ export default function Apply() {
       <div className="apply-trial">
         <div className="apply-trial-head">
           <strong>시범 수업 신청</strong>
-          <span>40분 · 무료</span>
+          <span>40분 · 28,000원</span>
         </div>
-        <p>튜터와 같이 문제를 풀어 보고, 어디서부터 시작하면 좋을지 찾습니다.</p>
+        <p>시범 수업은 팀레슨 자체 진단 테스트로 시작합니다. 튜터와 같이 문제를 풀어 보고, 어디서부터 시작하면 좋을지 찾습니다.</p>
       </div>
 
       {pricing.plans.length > 0 && (
@@ -210,7 +210,7 @@ export default function Apply() {
         {Number(form.birthYear) >= 2012 && <div className="agree"><span>만 14세 미만 학생은 법정대리인 동의 확인이 필요합니다. 보호자께서 <a href={site.instagram} target="_blank" rel="noreferrer">인스타그램 DM</a>으로 먼저 문의해주세요.</span></div>}
         {form.birthYear === '2012' && <label className="agree"><input type="checkbox" checked={ageConfirmed} onChange={e => setAgeConfirmed(e.target.checked)} required /><span>생일이 지나 만 14세 이상입니다.</span></label>}
         <label className="agree"><input type="checkbox" checked={form.tuitionConfirmed} onChange={(e) => set('tuitionConfirmed', e.target.checked)} required /><span>수업료 정보를 확인하셨습니까? (필수)</span></label>
-        <div className="apply-terms"><p className="field-label">정규 수업 결제·환불 안내</p><ul><li>40분 시범 수업은 <strong>무료</strong>입니다.</li><li>정규 수업료는 <strong>4주 단위로 수업 시작 전 계좌이체</strong>합니다.</li><li>중단 전에 미리 알려주시면 <strong>사유와 관계없이 중단</strong>할 수 있습니다.</li><li>중단 시 납부 금액에서 <strong>실제로 진행한 수업분만 공제</strong>하고 나머지를 환불합니다. 별도 중단 위약금은 없습니다.</li></ul><label className="agree"><input type="checkbox" checked={form.paymentTermsAgreed} onChange={e=>set('paymentTermsAgreed',e.target.checked)} required /><span>정규 수업 등록 시 적용되는 결제·환불 조건을 확인하고 동의합니다. (필수)</span></label></div>
+        <div className="apply-terms"><p className="field-label">정규 수업 결제·환불 안내</p><ul><li>정규 수업료는 <strong>4주 단위로 수업 시작 전 계좌이체</strong>합니다.</li><li>중단 전에 미리 알려주시면 <strong>사유와 관계없이 중단</strong>할 수 있습니다.</li><li>중단 시 납부 금액에서 <strong>실제로 진행한 수업분만 공제</strong>하고 나머지를 환불합니다. 별도 중단 위약금은 없습니다.</li></ul><label className="agree"><input type="checkbox" checked={form.paymentTermsAgreed} onChange={e=>set('paymentTermsAgreed',e.target.checked)} required /><span>정규 수업 등록 시 적용되는 결제·환불 조건을 확인하고 동의합니다. (필수)</span></label></div>
         <label className="agree"><input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} required /><span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
         <div className="agree"><span>수집·이용자: 팀레슨. 목적: 상담 연락, 수업 안내 및 LMS에서의 신청 관리. 필수 항목: 이름 또는 별명, 상태, 출생 연도, 희망 과목, 현재 수학 상황 및 요청 사항, 학생 연락처, 유입 경로, 중·고등학교 재학생의 학부모 연락처. 선택 항목: 성별, 최근 모의고사 등급·시험명·원점수, 그 외 제공한 학부모 연락처와 남긴 말. 보유기간: 상담 종료 후 90일 이내 파기하며, 수업 등록 시 수강에 필요한 정보는 별도 안내 후 관리합니다. 동의를 거부할 수 있으나 신청서 접수는 제한됩니다. 선택 항목은 입력하지 않아도 신청할 수 있습니다.</span></div>
 
@@ -255,7 +255,7 @@ export default function Apply() {
       tone="dark"
       eyebrow={applyCopy.eyebrow}
       title={applyCopy.title}
-      lead={applyCopy.sub}
+      lead="신청서를 남기시면 순서대로 연락드립니다."
     >
       {formEl}
     </Section>

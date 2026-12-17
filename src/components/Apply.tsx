@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Check, Copy, Instagram, Loader2, Send } from 'lucide-react'
 import { useContent } from '../lib/siteContent'
+import { trialLesson } from '../trialLesson'
 import {
   buildDmText,
   isBackendReady,
@@ -15,6 +16,8 @@ const GRADES = ['고1', '고2', '고3', 'N수', '중등', '자퇴', '기타: 직
 const COURSES = ['Pre (기초부터)', '대수', '미적분1', '아직 모르겠어요']
 const DAYS = ['월', '화', '수', '목', '금', '토', '일']
 const TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/
+const BIRTH_YEARS = Array.from({ length: 22 }, (_, index) => 2005 + index)
+const EARLIER_BIRTH_YEARS = Array.from({ length: 55 }, (_, index) => 2004 - index)
 
 /** 어디서 보고 왔는지. 홍보를 어디에 더 쓸지 정하는 근거가 됩니다. */
 const SOURCES = ['인스타그램', '지인 소개', '검색(네이버·구글)', '학교·학원', '기타']
@@ -242,10 +245,10 @@ export default function Apply() {
           고르게 해서, 무엇을 신청하는지 오히려 헷갈렸습니다. */}
       <div className="apply-trial">
         <div className="apply-trial-head">
-          <strong>시범 수업 신청</strong>
-          <span>40분 · 28,000원</span>
+          <strong>진단 테스트 겸 시범 수업</strong>
+          <span>{trialLesson.duration} · {trialLesson.price}</span>
         </div>
-        <p>시범 수업은 팀레슨 자체 진단 테스트로 시작합니다. 튜터와 같이 문제를 풀어 보고, 어디서부터 시작하면 좋을지 찾습니다.</p>
+        <p>시범 수업은 튜터와 함께 Teamlesson 자체 진단 테스트를 풀면서 시작합니다. 사이트에서 혼자 푸는 <Link to="/diagnostic">진단 테스트는 무료</Link>입니다.</p>
       </div>
 
       {pricing.plans.length > 0 && (
@@ -266,7 +269,16 @@ export default function Apply() {
           <input type="text" value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="학생 이름 혹은 별명을 적어주세요." maxLength={40}  required />
         </label>
         <label className="field"><span className="field-label">상태 <em>필수</em></span><select value={form.grade} onChange={(e) => set('grade', e.target.value)} required><option value="">선택해주세요</option>{GRADES.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
-        <label className="field"><span className="field-label">출생 연도 <em>필수</em></span><select value={form.birthYear} onChange={(e) => set('birthYear', e.target.value)} required><option value="">선택해주세요</option>{Array.from({ length: 77 }, (_, i) => String(2026 - i)).map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
+        <label className="field">
+          <span className="field-label">출생 연도 <em>필수</em></span>
+          <select value={form.birthYear} onChange={(e) => set('birthYear', e.target.value)} required>
+            <option value="">선택해주세요</option>
+            {BIRTH_YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
+            <optgroup label="2004년 이전">
+              {EARLIER_BIRTH_YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
+            </optgroup>
+          </select>
+        </label>
         <label className="field"><span className="field-label">성별 (선택)</span><select value={form.gender} onChange={(e) => set('gender', e.target.value)} ><option value="">선택해주세요</option>{['여성', '남성', '공개하지 않음'].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
         <label className="field"><span className="field-label">희망 과목 <em>필수</em></span><select value={form.course} onChange={(e) => set('course', e.target.value)} required><option value="">선택해주세요</option>{COURSES.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
         <label className="field"><span className="field-label">최근 모의고사 등급 (선택)</span><select value={form.recentGrade} onChange={(e) => set('recentGrade', e.target.value)} ><option value="">선택해주세요</option>{RECENT_GRADES.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
@@ -292,7 +304,7 @@ export default function Apply() {
         </fieldset> : <label className="field"><span className="field-label">학생 연락처 <em>필수</em></span>
           <input type="text" value={form.contact} onChange={(e) => set('contact', e.target.value)} placeholder="전화번호, 카카오 ID, 인스타 아이디 등" maxLength={120}  required />
         </label>}
-        <label className="field"><span className="field-label">학부모 연락처 (중/고등학교 재학생 필수)</span><input type="text" value={form.guardianContact} onChange={(e) => set('guardianContact', e.target.value)} placeholder="학부모님 연락처를 남겨주세요" maxLength={120} required={['고1', '고2', '고3', '중등'].includes(form.grade)} /></label>
+        <label className="field"><span className="field-label">학부모 연락처 (중·고등학교 재학생 필수)</span><input type="text" value={form.guardianContact} onChange={(e) => set('guardianContact', e.target.value)} placeholder="학부모님 연락처를 남겨주세요" maxLength={120} required={['고1', '고2', '고3', '중등'].includes(form.grade)} /></label>
         {guestIntakeOrigin && <fieldset className="field intake-hours">
           <legend className="field-label">정규수업 가능 요일·시간 <em>필수</em></legend>
         <p>가능한 요일에 시작과 종료 시각을 입력해 주세요. 한국 시간으로 예를 들어 18:00부터 20:00까지예요.</p>
@@ -311,13 +323,13 @@ export default function Apply() {
         </label>
         {Number(form.birthYear) >= 2012 && <div className="agree"><span>만 14세 미만 학생은 법정대리인 동의 확인이 필요합니다. 보호자께서 <a href={site.instagram} target="_blank" rel="noreferrer">인스타그램 DM</a>으로 먼저 문의해주세요.</span></div>}
         {form.birthYear === '2012' && <label className="agree"><input type="checkbox" checked={ageConfirmed} onChange={e => setAgeConfirmed(e.target.checked)} required /><span>생일이 지나 만 14세 이상입니다.</span></label>}
-        <label className="agree"><input type="checkbox" checked={form.tuitionConfirmed} onChange={(e) => set('tuitionConfirmed', e.target.checked)} required /><span>수업료 정보를 확인하셨습니까? (필수)</span></label>
-        <div className="apply-terms"><p className="field-label">정규 수업 결제·환불 안내</p><ul><li>정규 수업료는 <strong>4주 단위로 수업 시작 전 계좌이체</strong>합니다.</li><li>중단 전에 미리 알려주시면 <strong>사유와 관계없이 중단</strong>할 수 있습니다.</li><li>중단 시 납부 금액에서 <strong>실제로 진행한 수업분만 공제</strong>하고 나머지를 환불합니다. 별도 중단 위약금은 없습니다.</li></ul><label className="agree"><input type="checkbox" checked={form.paymentTermsAgreed} onChange={e=>set('paymentTermsAgreed',e.target.checked)} required /><span>정규 수업 등록 시 적용되는 결제·환불 조건을 확인하고 동의합니다. (필수)</span></label></div>
+        <label className="agree"><input type="checkbox" checked={form.tuitionConfirmed} onChange={(e) => set('tuitionConfirmed', e.target.checked)} required /><span>수강료 정보를 확인하셨습니까? (필수)</span></label>
+        <div className="apply-terms"><p className="field-label">정규 수업 결제·환불 안내</p><ul><li>정규 수강료는 <strong>4주 단위로 수업 시작 전 계좌이체</strong>합니다.</li><li>중단 전에 미리 알려주시면 <strong>사유와 관계없이 중단</strong>할 수 있습니다.</li><li>중단 시 납부 금액에서 <strong>실제로 진행한 수업분만 공제</strong>하고 나머지를 환불합니다. 별도 중단 위약금은 없습니다.</li></ul><label className="agree"><input type="checkbox" checked={form.paymentTermsAgreed} onChange={e=>set('paymentTermsAgreed',e.target.checked)} required /><span>정규 수업 등록 시 적용되는 결제·환불 조건을 확인하고 동의합니다. (필수)</span></label></div>
         <label className="agree"><input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} required /><span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
         <div className="agree"><span>수집·이용자: 팀레슨. 목적: 상담 연락, 수업 안내 및 LMS에서의 신청 관리. 필수 항목: 이름 또는 별명, 상태, 출생 연도, 희망 과목, 현재 수학 상황 및 요청 사항, 학생 연락처, 유입 경로, 중·고등학교 재학생의 학부모 연락처{guestIntakeOrigin ? ', 휴대폰 인증 확인 내역, 정규수업 가능 요일·시간' : ''}. 선택 항목: 성별, 최근 모의고사 등급·시험명·원점수, 그 외 제공한 학부모 연락처와 남긴 말. 보유기간: 상담 종료 후 90일 이내 파기하며, 수업 등록 시 수강에 필요한 정보는 별도 안내 후 관리합니다. 동의를 거부할 수 있으나 신청서 접수는 제한됩니다. 선택 항목은 입력하지 않아도 신청할 수 있습니다.</span></div>
 
-        <fieldset className="field"><legend className="field-label">팀레슨 소식 받아보기 (선택)</legend>
-          <p className="agree">팀레슨 수업·이벤트 광고 · 선택한 본인 번호/이메일만 이용<br />상담 종료 후 90일 이내 또는 철회 시 파기 · 미동의해도 불이익 없음</p>
+        <fieldset className="field"><legend className="field-label">Teamlesson 소식 받아보기 (선택)</legend>
+          <p className="agree">Teamlesson 수업·이벤트 광고 · 선택한 본인 번호/이메일만 이용<br />상담 종료 후 90일 이내 또는 철회 시 파기 · 미동의해도 불이익 없음</p>
           <details className="consent-details"><summary>수집·이용 및 수신 거부 안내</summary><p>수집·이용자: 팀레슨. 목적: 수업·강좌·이벤트 광고 발송. 항목: 선택한 채널의 본인 휴대전화번호 또는 이메일 주소. 보유기간: 상담 종료 후 90일 이내 또는 동의 철회 시까지. 선택 동의는 거부할 수 있으며 상담·수업 신청에 불이익이 없습니다. 학부모 연락처는 광고에 사용하지 않습니다. 메시지의 수신 거부 안내 또는 <a href="mailto:soismoi12@snu.ac.kr">soismoi12@snu.ac.kr</a>로 언제든 철회를 요청할 수 있습니다.</p></details>
           <label className="agree"><input type="checkbox" checked={form.marketingSms} onChange={e => { set('marketingSms', e.target.checked); if (!e.target.checked) set('marketingPhone', ''); }} /><span>문자(SMS) 광고 수신·개인정보 이용 동의</span></label>
           {form.marketingSms && <label className="field"><span className="field-label">광고 수신용 본인 휴대전화번호</span><input type="text" inputMode="tel" autoComplete="tel" value={form.marketingPhone} onChange={e=>set('marketingPhone',e.target.value)} placeholder="본인 명의 휴대전화번호 (예: 01012345678)" maxLength={20} required /></label>}

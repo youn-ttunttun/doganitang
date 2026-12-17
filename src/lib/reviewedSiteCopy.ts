@@ -1,4 +1,5 @@
 import type { SiteContent } from '../content'
+import { storyComparisonClosing, storyComparisonIntro, storyComparisonTitle, storyIntroduction } from '../storyManifesto'
 import { trialLesson } from '../trialLesson'
 
 const hourlyRates: Record<string, { price: string; previous: string; current: string }> = {
@@ -57,13 +58,16 @@ export function reviewSavedSiteCopy(content: SiteContent): SiteContent {
     reviews: content.reviews.map((review) => review.who.trim() === '26년 상반기 고3 박O원'
       ? { ...review, quote: review.quote.replace('결과는 보장되어 있습니다.', '수업은 보장되어 있습니다.') }
       : review),
-    faqs: content.faqs.map((faq) => ({
-      ...faq,
-      a: faq.a
+    faqs: content.faqs.map((faq) => {
+      const answer = faq.a
         .replaceAll('미적분1으로', '미적분1로')
         .replaceAll('진단테스트와 시범수업', '진단 테스트와 시범 수업')
         .replaceAll('1:1 화상 과외로 수업을', '1:1 화상 수업을')
         .replaceAll('1:1 화상 과외', '1:1 화상 수업')
+        .replace(
+          '진단 테스트와 시범 수업 이후 수업이 성사된다면, 튜터가 배정됩니다.\n튜터와 시간을 협의하여 1:1 화상 수업을 진행합니다.',
+          `${trialLesson.assignment}\n정규 수업에 등록하시면 튜터와 일정을 협의해 1:1 화상 수업을 진행합니다.`,
+        )
         .replaceAll('한 번 선생님을 바꿀 수 있습니다', '선생님을 한 번 바꿀 수 있습니다')
         .replaceAll('아래 신청 폼을 남겨주시면', '시범 수업 신청서를 남겨주시면')
         .replace(
@@ -74,11 +78,18 @@ export function reviewSavedSiteCopy(content: SiteContent): SiteContent {
           '진단 테스트로 현재 상태를 먼저 확인하신다면, 결과를 바탕으로 자세한 상담 도와드리겠습니다.',
           '사이트의 무료 진단 테스트로 현재 상태를 먼저 확인하실 수 있습니다.',
         )
-        .replace('진단 테스트 및 상담을 받아보시면 되겠습니다.', '사이트의 무료 진단 테스트를 먼저 풀어 보세요.'),
-    })),
+        .replace('진단 테스트 및 상담을 받아보시면 되겠습니다.', '사이트의 무료 진단 테스트를 먼저 풀어 보세요.')
+      return {
+        ...faq,
+        a: answer.includes(trialLesson.description) && !answer.includes(trialLesson.enrollmentRefund)
+          ? `${answer}\n\n${trialLesson.refundPolicy}`
+          : answer,
+      }
+    }),
     pricing: {
       ...pricing,
       lead: pricing.lead
+        .replace(/^"시중에서 가장 낮은 가격에 가장 높은 품질의 수업을 공급하자\." 저희의 철학입니다\.\s*/, '')
         .replaceAll('1:1 화상 진행합니다.', '1:1 화상 수업을 진행합니다.')
         .replaceAll('1:1 비대면 수업을 진행합니다.', '1:1 화상 수업을 진행합니다.'),
       plans: pricing.plans.map((plan) => {
@@ -128,9 +139,22 @@ export function reviewSavedSiteCopy(content: SiteContent): SiteContent {
     }),
     storyManifesto: {
       ...storyManifesto,
+      cta: storyManifesto.cta.replace(
+        '가장 낮은 가격에 <중하위권을 위한 최적의 수학 수업>을 드립니다.',
+        storyIntroduction,
+      ),
       chapters: storyManifesto.chapters.map((chapter) => ({
         ...chapter,
+        title: chapter.title.replace('그런데, 정말 <가장 저렴할까요?>', storyComparisonTitle),
         body: chapter.body
+          .replace(
+            /^그런데, 정말 시중에 있는 수업 중 <가장 저렴>할까요\?\s*‘온라인 화상 수업’의 경우 네 가지를 따져보시면 됩니다\./,
+            storyComparisonIntro,
+          )
+          .replace(
+            '위의 네 가지 조건을 바탕으로 시중의 다양한 서비스들과 Teamlesson을 비교해보신다면, 누구든 알 수 있습니다.',
+            storyComparisonClosing,
+          )
           .replace('학교 체육시간에 손가락을 다쳐', '학교 체육 시간에 손가락을 다쳐')
           .replace('교육의 방향을 왜곡시키는 사교육', '교육의 방향을 왜곡하는 사교육'),
         secondImageAlt: chapter.secondImageAlt?.replace('직접 집필한 Checklist 수학2 교재', '직접 집필한 Checklist 미적분1 교재'),

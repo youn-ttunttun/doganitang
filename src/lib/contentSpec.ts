@@ -94,7 +94,7 @@ export const contentSpec: SectionSpec[] = [
             hint: '교재 카드의 "미리보기" 버튼을 누르면 넘겨볼 수 있습니다.',
             fields: [
               { key: 'src', label: '사진', kind: 'image' },
-              { key: 'alt', label: '사진 설명', kind: 'text', hint: '예) Checklist pre 1권 목차' },
+              { key: 'alt', label: '사진 설명', kind: 'text', hint: '예) Checklist Pre 1권 목차' },
             ],
           },
         ],
@@ -107,7 +107,7 @@ export const contentSpec: SectionSpec[] = [
         hint: '비워두면 사진 영역이 아예 나오지 않습니다.',
         fields: [
           { key: 'src', label: '사진', kind: 'image' },
-          { key: 'alt', label: '사진 설명', kind: 'text', hint: '예) Checklist pre 교재 내지' },
+          { key: 'alt', label: '사진 설명', kind: 'text', hint: '예) Checklist Pre 교재 내지' },
         ],
       },
     ],

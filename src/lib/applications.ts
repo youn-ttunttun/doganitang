@@ -93,7 +93,7 @@ export function buildDmText(input: ApplicationInput): string {
     `최근 모의고사 등급: ${input.recentGrade || "미응답"}`,
     `최근 응시한 모의고사명/원점수: ${input.recentExam || "미응답"}`,
     `유입 경로: ${input.source}`,
-    `수업료 확인: ${input.tuitionConfirmed ? "확인" : "미확인"}`,
+    `수강료 확인: ${input.tuitionConfirmed ? "확인" : "미확인"}`,
     `희망 과목: ${input.course}`,
     input.level && `현재 상황: ${input.level}`,
     input.message && `남길 말: ${input.message}`,

@@ -403,7 +403,8 @@ export default function Diagnostic() {
                   <strong>{trialLesson.price}</strong>
                   <span>{trialLesson.duration}</span>
                 </p>
-                <p>사이트 진단 테스트는 무료입니다. 시범 수업에서는 튜터와 함께 진단 문제를 풀고 어디서부터 시작할지 찾습니다.</p>
+                <p>사이트 진단 테스트는 무료입니다. 시범 수업에서는 배정된 튜터와 함께 진단 문제를 풀고 어디서부터 시작할지 찾습니다.</p>
+                <p>{trialLesson.enrollmentRefund}</p>
                 <Link className="btn btn-primary btn-lg btn-block" to="/apply">
                   시범 수업 신청하기
                   <ArrowRight size={18} />

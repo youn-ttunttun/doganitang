@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowRight, Check, PencilRuler } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useContent } from '../lib/siteContent'
+import { trialLesson } from '../trialLesson'
 import Section from './Section'
 
 /** 수강료. 등록된 항목이 없으면 렌더링하지 않습니다. */
@@ -98,13 +99,12 @@ export default function Pricing() {
         </div>
       )}
 
-      {pricing.notes.length > 0 && (
-        <ul className="plan-notes">
-          {pricing.notes.map((note) => (
-            <li key={note}>{note}</li>
-          ))}
-        </ul>
-      )}
+      <ul className="plan-notes">
+        {pricing.notes.map((note) => (
+          <li key={note}>{note}</li>
+        ))}
+        <li>{trialLesson.refundPolicy}</li>
+      </ul>
     </Section>
   )
 }

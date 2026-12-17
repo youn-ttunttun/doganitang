@@ -1,5 +1,10 @@
+export const storyIntroduction = '자체 교재로 <중하위권을 위한 1:1 수학 수업>을 진행합니다.'
+export const storyComparisonTitle = '수학 수업을 고르는 <네 가지 기준>'
+export const storyComparisonIntro = '온라인 화상 수업을 고를 때 다음 네 가지를 확인해 보세요.'
+export const storyComparisonClosing = '위 기준을 바탕으로 수업 방식과 비용을 비교해 보세요.'
+
 export const storyManifesto = {
-  cta: '가장 낮은 가격에 <중하위권을 위한 최적의 수학 수업>을 드립니다.',
+  cta: storyIntroduction,
   invitation: '그럴 수 있었던 Teamlesson만의 이야기',
   title: 'Teamlesson이 수업을 만드는 이유',
   chapters: [
@@ -67,17 +72,15 @@ Teamlesson의 수업은 <학생이 말을 하는 수업>입니다. 선생님의 
       image: 'story-lesson.webp', imageAlt: '교재 연구 현장', secondImage: '', secondImageAlt: '',
     },
     {
-      title: '그런데, 정말 <가장 저렴할까요?>',
-      body: `그런데, 정말 시중에 있는 수업 중 <가장 저렴>할까요?
-
-‘온라인 화상 수업’의 경우 네 가지를 따져보시면 됩니다.
+      title: storyComparisonTitle,
+      body: `${storyComparisonIntro}
 
 - 월 비용이 아닌 <시간당 비용>이 적은가?
 - 정말 밀도 있는 <일대일> 수업인가? (녹화 강의를 본 후 질문 답변, 공부 습관 정립 등 다양한 유사 서비스가 있습니다.)
 - 튜터가 학생을 가르칠 최소한의 조건을 갖추었는가?
 - 나의 성적대를 위한 <맞춤형> 커리큘럼이 준비되어 있는가?
 
-위의 네 가지 조건을 바탕으로 시중의 다양한 서비스들과 Teamlesson을 비교해보신다면, 누구든 알 수 있습니다.`,
+${storyComparisonClosing}`,
       image: '', imageAlt: '', secondImage: '', secondImageAlt: '',
     },
     {

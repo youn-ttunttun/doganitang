@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, Clock, FileText, Loader2, RotateCcw } from 'lucide-react'
 import { useContent } from '../lib/siteContent'
+import { trialLesson } from '../trialLesson'
 import { pickVerdict, stageLabel, toneOf } from '../diagnostic'
 import { gradeAnswers, loadQuestions, type GradeResult, type LoadedQuestions } from '../lib/diagnosticStore'
 import MathText from '../components/MathText'
@@ -214,7 +215,7 @@ export default function Diagnostic() {
         <>
           {phase === 'intro' && (
             <main className="quiz-inner quiz-intro">
-              <p className="eyebrow">Free Diagnostic</p>
+              <p className="eyebrow">무료 진단 테스트</p>
               <h1 className="quiz-title">{diagnosticInfo.title}</h1>
               <p className="quiz-lead">{diagnosticInfo.lead}</p>
 
@@ -397,12 +398,12 @@ export default function Diagnostic() {
               {/* 다음 걸음은 시범 수업 하나입니다. 전에는 정밀 상담(유료)과 수업 등록
                   상담을 따로 권해서 무엇을 눌러야 할지 헷갈렸습니다. */}
               <div className="quiz-upsell">
-                <h2>시범 수업 신청</h2>
+                <h2>진단 테스트 겸 시범 수업</h2>
                 <p className="quiz-upsell-price">
-                  <strong>무료</strong>
-                  <span>40분</span>
+                  <strong>{trialLesson.price}</strong>
+                  <span>{trialLesson.duration}</span>
                 </p>
-                <p>튜터와 같이 문제를 풀어 보고, 어디서부터 시작하면 좋을지 찾습니다.</p>
+                <p>사이트 진단 테스트는 무료입니다. 시범 수업에서는 튜터와 함께 진단 문제를 풀고 어디서부터 시작할지 찾습니다.</p>
                 <Link className="btn btn-primary btn-lg btn-block" to="/apply">
                   시범 수업 신청하기
                   <ArrowRight size={18} />

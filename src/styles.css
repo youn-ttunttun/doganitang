@@ -124,6 +124,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+  scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
   -webkit-text-size-adjust: 100%;
 }
 
@@ -1153,6 +1154,7 @@ textarea {
 
 .apply-trial-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
@@ -1173,6 +1175,11 @@ textarea {
   font-size: 14px;
   line-height: 1.6;
   color: var(--text-on-dark-dim);
+}
+
+.apply-trial p a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 /* 고른 수업이 한눈에 보이게. */
@@ -1430,7 +1437,7 @@ textarea {
 /* ── 푸터 ────────────────────────────────────────────────── */
 
 .footer {
-  padding: 64px 0 32px;
+  padding: 64px 0 calc(120px + env(safe-area-inset-bottom, 0px));
   background: var(--bg-dark);
   color: var(--text-on-dark);
   border-top: 1px solid var(--border-dark);

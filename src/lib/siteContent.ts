@@ -1,5 +1,6 @@
 import { createContext, createElement, useContext, useEffect, useState, type ReactNode } from 'react'
 import { defaultContent, type SiteContent } from '../content'
+import { reviewSavedSiteCopy } from './reviewedSiteCopy'
 import { getClient, isBackendReady } from './supabase'
 
 const ROW_ID = 'main'
@@ -60,7 +61,7 @@ export async function loadSiteContent(): Promise<SiteContent> {
   }
 
   writeCache(data.data)
-  return merge(defaultContent, data.data)
+  return reviewSavedSiteCopy(merge(defaultContent, data.data))
 }
 
 export async function saveSiteContent(content: SiteContent): Promise<void> {
@@ -96,7 +97,7 @@ const ContentContext = createContext<SiteContent>(defaultContent)
 export function ContentProvider({ children }: { children: ReactNode }) {
   const cached = isBackendReady ? readCache() : null
   const [content, setContent] = useState<SiteContent>(() =>
-    cached ? merge(defaultContent, cached) : defaultContent,
+    cached ? reviewSavedSiteCopy(merge(defaultContent, cached)) : defaultContent,
   )
   const [ready, setReady] = useState(!isBackendReady || cached !== null)
 

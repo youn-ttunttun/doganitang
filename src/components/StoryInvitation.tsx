@@ -34,7 +34,7 @@ export default function StoryInvitation({ standalone = false }: { standalone?: b
     items.forEach((item) => { item.open = shouldOpen })
   }
   return <>
-    <section className="story-invitation" aria-label="팀레슨의 수업 철학">
+    <section className="story-invitation" aria-label="Teamlesson의 수업 철학">
       <button ref={trigger} className="story-invitation-link" aria-haspopup="dialog" onClick={() => setOpen(true)}>
         <span className="story-invitation-statement"><Highlight text={copy.cta} /></span>
         <span className="story-invitation-hint">{copy.invitation} <ArrowUpRight size={16} aria-hidden="true" /></span>

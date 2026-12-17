@@ -248,7 +248,8 @@ export default function Apply() {
           <strong>진단 테스트 겸 시범 수업</strong>
           <span>{trialLesson.duration} · {trialLesson.price}</span>
         </div>
-        <p>시범 수업은 튜터와 함께 Teamlesson 자체 진단 테스트를 풀면서 시작합니다. 사이트에서 혼자 푸는 <Link to="/diagnostic">진단 테스트는 무료</Link>입니다.</p>
+        <p>시범 수업은 배정된 튜터와 함께 Teamlesson 자체 진단 테스트를 풀면서 시작합니다. 사이트에서 혼자 푸는 <Link to="/diagnostic">진단 테스트는 무료</Link>입니다.</p>
+        <p>{trialLesson.refundPolicy}</p>
       </div>
 
       {pricing.plans.length > 0 && (

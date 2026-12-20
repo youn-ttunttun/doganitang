@@ -191,7 +191,7 @@ where id = (select id from auth.users where email = 'your@email.com');
 
 | 칸 | 뜻 | 비고 |
 | --- | --- | --- |
-| `kind` | 신청 종류 | 지금은 `trial`(시범 수업, 40분·1만원) 하나만 받습니다. `consult`·`diagnostic`·`detail` 은 예전 신청서용 |
+| `kind` | 신청 종류 | `trial` 시범수업을 접수합니다. 신청서 안내는 40분·28,000원입니다. `consult`·`diagnostic`·`detail`은 이전 신청 종류입니다. |
 | `plan` | 희망 수업 | 수강료 카드 이름(`주 1회` 등). 비면 미정 |
 | `source` | 유입경로 | |
 | `recent_grade` | 최근 모의고사 등급 | |

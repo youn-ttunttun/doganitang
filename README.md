@@ -133,6 +133,8 @@ where id = (select id from auth.users where email = 'your@email.com');
 > 브라우저에 노출되는 공개 키로는 신청서 **작성만** 됩니다. 조회·수정은
 > RLS 정책으로 관리자에게만 열려 있어, 다른 사람의 신청 내용을 볼 수 없습니다.
 
+시범수업 신청은 40분·28,000원이며 배정 튜터와 함께 자체 진단 문제를 풉니다. LMS 상담 신청함은 기존 상담 연결을 사용합니다. 개발 환경에서 게스트 접수를 시험할 때만 격리된 포털 주소를 `VITE_GUEST_INTAKE_ORIGIN`에 설정합니다. 신청·매칭·시범수업 SQL은 [신청서 운영 안내](supabase/APPLY-V2.md), 7~10단계 연동과 운영 적용 순서는 [포털 인계](https://github.com/jsbecreative/teamlesson-web/blob/codex/stage-10-qa/docs/stage-10-handoff.md)를 따릅니다.
+
 ## Supabase
 
 이미 연결돼 있습니다. 테이블 구조와 권한 정책은 `supabase/schema.sql` 에

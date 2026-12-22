@@ -12,7 +12,7 @@ begin
        or coalesce(s->>'day','') !~ '^[1-7]$'
        or coalesce(s->>'start','') !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'
        or coalesce(s->>'end','') !~ '^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$'
-       or s->>'start'>=s->>'end' or (s - 'day' - 'start' - 'end') <> '{}'::jsonb) then return false; end if;
+       or s->>'start'>=s->>'end' or (s - array['day','start','end']::text[]) <> '{}'::jsonb) then return false; end if;
   return not exists (
     select 1 from (
       select s->>'start' as begins, max(s->>'end') over (
@@ -32,7 +32,7 @@ begin
      where right(s->>'start',2) not in ('00','30') or right(s->>'end',2) not in ('00','30')
        or (v->'allowsLate'='false'::jsonb and (s->>'start'<'06:00' or s->>'end'>'22:00'))) then return false; end if;
   if jsonb_typeof(v->'answers') is distinct from 'object'
-     or (v->'answers' - 'lessonFocus' - 'whenStuck' - 'followUp') <> '{}'::jsonb then return false; end if;
+     or ((v->'answers') - array['lessonFocus','whenStuck','followUp']::text[]) <> '{}'::jsonb then return false; end if;
   return
     (coalesce(v->'answers'->>'lessonFocus','') in ('foundation','concept_map','problem_practice') or (student and v->'answers'->>'lessonFocus'='any')) is true
     and (coalesce(v->'answers'->>'whenStuck','') in ('worked_example','guided_hints','review_attempt') or (student and v->'answers'->>'whenStuck'='any')) is true
@@ -45,7 +45,7 @@ create or replace function private.valid_student_matching_profile(v jsonb) retur
 language plpgsql immutable security definer set search_path='' as $$
 begin
   if not private.valid_matching_base(v,true) then return false; end if;
-  if (v-'version'-'availability'-'allowsLate'-'answers'-'preferredDays'-'goal') <> '{}'::jsonb
+  if (v - array['version','availability','allowsLate','answers','preferredDays','goal']::text[]) <> '{}'::jsonb
      or coalesce(v->>'goal','') not in ('none','math_study_plan','early_admission_math_planning','cross_subject_time')
      or jsonb_typeof(v->'preferredDays') is distinct from 'array' then return false; end if;
   return (select count(*)=count(distinct d) from jsonb_array_elements(v->'preferredDays') d)

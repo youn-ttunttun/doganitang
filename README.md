@@ -165,3 +165,7 @@ where id = (select id from auth.users where email = 'your@email.com');
 - 다음 수강생 페이지 (공지·숙제·자료·질문)
 - 다음 튜터 페이지 (질문 답변·숙제 채점)
 - 다음 통계 대시보드
+
+### 6단계 신청서 배포
+
+홍보 Supabase에 `supabase/matching-intake.sql`을 먼저 적용합니다. 학생 게스트 인증을 이미 사용하는 환경에서는 `supabase/matching-verified-intake.sql`도 적용하고 포털 서버를 먼저 갱신합니다. Vercel 배포 후 LMS 상담 신청함에서 새 학생 신청과 객관식 응답의 추천 결과를 확인합니다.

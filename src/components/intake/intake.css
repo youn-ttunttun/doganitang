@@ -1,0 +1,48 @@
+.intake-form {
+  --intake-text: var(--text-on-dark);
+  --intake-muted: var(--text-on-dark-dim);
+  --intake-line: var(--border-dark);
+  --intake-fill: var(--surface-dark);
+  --intake-blue: var(--brand-on-dark);
+  --intake-choice: rgba(106, 169, 236, .13);
+}
+.intake-step-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .45rem 1rem; color: var(--intake-text); }
+.intake-step-head h2 { margin: 0; color: inherit; font-size: 1.05rem; font-weight: 700; }
+.intake-step-head > span { color: var(--intake-blue); font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.intake-progress { grid-column: 1 / -1; display: flex; gap: 5px; }
+.intake-progress > span { flex: 1; border-radius: 3px; height: 5px; background: var(--intake-line); }
+.intake-progress [data-step="current"] { background: var(--intake-blue); }
+.intake-progress [data-step="done"] { background: var(--intake-blue); opacity: .46; }
+.intake-step-body:not([hidden]) { display: grid; gap: 1rem; min-width: 0; }
+.intake-step-body[hidden] { display: none; }
+.intake-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .8rem; border-top: 1px solid var(--intake-line); }
+.intake-footer > :last-child { margin-left: auto; }
+.intake-footer button { min-height: 44px; }
+.intake-choices { min-width: 0; border: 0; padding: 0 0 .65rem; margin: 0; border-bottom: 1px solid var(--intake-line); }
+.intake-choices legend { font-size: .91rem; font-weight: 700; color: var(--intake-text); margin-bottom: .35rem; }
+.intake-choices label { display: flex; align-items: center; gap: .6rem; min-height: 38px; padding: .3rem .5rem; cursor: pointer; border-radius: 7px; font-size: .88rem; color: var(--intake-text); }
+.intake-choices label:has(input:checked) { background: var(--intake-choice); }
+.intake-choices input { width: 1rem; height: 1rem; flex: none; accent-color: var(--intake-blue); }
+.intake-schedule { display: grid; gap: .65rem; min-width: 0; font-size: .86rem; color: var(--intake-muted); }
+.intake-grid-tools,.intake-hours-summary > div,.intake-schedule-option { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem; }
+.intake-grid-tools > div,.intake-schedule-option > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.intake-chip,.intake-clear { cursor: pointer; padding: .3rem .5rem; min-height: 35px; background: var(--intake-fill); color: var(--intake-text); border: 1px solid var(--intake-line); border-radius: 7px; font-size: .78rem; }
+.intake-chip[aria-pressed="true"] { background: var(--intake-choice); border-color: var(--intake-blue); color: var(--intake-blue); }
+.intake-clear { border: 0; background: transparent; color: var(--intake-blue); }
+.intake-clear:disabled { opacity: .6; cursor: default; }
+.intake-grid { border: 1px solid var(--intake-line); overflow-x: auto; border-radius: 10px; }
+.intake-grid table { table-layout: fixed; width: 100%; min-width: 274px; border-collapse: collapse; }
+.intake-grid th,.intake-grid td { padding: 0; text-align: center; border: 1px solid var(--intake-line); }
+.intake-grid thead { background: var(--intake-fill); color: var(--intake-text); }
+.intake-grid th { height: 33px; font-size: .76rem; font-variant-numeric: tabular-nums; }
+.intake-grid thead th:first-child { width: 44px; }
+.intake-grid button { width: 100%; min-height: 34px; display: block; background: none; border: 0; cursor: pointer; color: var(--intake-text); user-select: none; }
+.intake-grid button[aria-pressed="true"] { color: white; background: var(--brand); border-radius: 4px; }
+.intake-hours-summary { overflow-wrap: anywhere; }
+.intake-hours-summary strong,.intake-schedule-option > span { color: var(--intake-text); }
+.intake-hours-summary > div > span { color: var(--intake-blue); font-weight: 700; }
+.intake-schedule-option { padding-top: .5rem; border-top: 1px solid var(--intake-line); }
+.intake-schedule-option input { appearance: none; width: 36px; height: 22px; border-radius: 14px; margin: 0; cursor: pointer; background: #a6b8ca; }
+.intake-schedule-option input::after { content: ""; display: block; width: 16px; height: 16px; background: white; margin: 3px; border-radius: 50%; }
+.intake-schedule-option input:checked { background: var(--brand); }
+.intake-schedule-option input:checked::after { transform: translateX(14px); }

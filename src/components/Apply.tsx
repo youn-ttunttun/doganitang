@@ -16,8 +16,7 @@ const GRADES = ['고1', '고2', '고3', 'N수', '중등', '자퇴', '기타: 직
 const COURSES = ['Pre (기초부터)', '대수', '미적분1', '아직 모르겠어요']
 const DAYS = ['월', '화', '수', '목', '금', '토', '일']
 const TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/
-const BIRTH_YEARS = Array.from({ length: 22 }, (_, index) => 2005 + index)
-const EARLIER_BIRTH_YEARS = Array.from({ length: 55 }, (_, index) => 2004 - index)
+const CURRENT_YEAR = new Date().getFullYear()
 
 /** 어디서 보고 왔는지. 홍보를 어디에 더 쓸지 정하는 근거가 됩니다. */
 const SOURCES = ['인스타그램', '지인 소개', '검색(네이버·구글)', '학교·학원', '기타']
@@ -87,9 +86,10 @@ export default function Apply() {
   const set = <K extends keyof ApplicationInput>(key: K, value: ApplicationInput[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }))
 
+  const birthYearValid = /^\d{4}$/.test(form.birthYear) && Number(form.birthYear) >= 1900 && Number(form.birthYear) <= CURRENT_YEAR
   const filled = form.name.trim() && form.contact.trim() && form.grade && form.course && form.birthYear && form.level.trim() && form.source && (!GRADES.slice(0, 3).concat('중등').includes(form.grade) || form.guardianContact.trim())
   const availabilityValid = availability.length > 0 && availability.every(({ start, end }) => TIME.test(start) && TIME.test(end) && start < end)
-  const canSubmit = Boolean(filled) && (!form.marketingSms || /^01[016789][0-9]{7,8}$/.test(form.marketingPhone.replace(/[- ]/g, ''))) && (!form.marketingEmail || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.marketingEmailAddress)) && agreed && form.tuitionConfirmed && form.paymentTermsAgreed && (Number(form.birthYear) < 2012 || (Number(form.birthYear) === 2012 && ageConfirmed)) && status !== 'sending' && (!guestIntakeOrigin || (phoneVerified && availabilityValid && !phoneBusy))
+  const canSubmit = Boolean(filled) && birthYearValid && (!form.marketingSms || /^01[016789][0-9]{7,8}$/.test(form.marketingPhone.replace(/[- ]/g, ''))) && (!form.marketingEmail || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.marketingEmailAddress)) && agreed && form.tuitionConfirmed && form.paymentTermsAgreed && (Number(form.birthYear) < 2012 || (Number(form.birthYear) === 2012 && ageConfirmed)) && status !== 'sending' && (!guestIntakeOrigin || (phoneVerified && availabilityValid && !phoneBusy))
 
   function resetVerification() {
     setChallenge(undefined)
@@ -275,13 +275,19 @@ export default function Apply() {
         <label className="field"><span className="field-label">상태 <em>필수</em></span><select value={form.grade} onChange={(e) => set('grade', e.target.value)} required><option value="">선택해주세요</option>{GRADES.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
         <label className="field">
           <span className="field-label">출생 연도 <em>필수</em></span>
-          <select value={form.birthYear} onChange={(e) => set('birthYear', e.target.value)} required>
-            <option value="">선택해주세요</option>
-            {BIRTH_YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
-            <optgroup label="2004년 이전">
-              {EARLIER_BIRTH_YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
-            </optgroup>
-          </select>
+          <input
+            type="text"
+            inputMode="numeric"
+            autoComplete="bday-year"
+            placeholder="예) 1975"
+            maxLength={4}
+            pattern="[0-9]{4}"
+            value={form.birthYear}
+            onChange={(e) => set('birthYear', e.target.value.replace(/\D/g, '').slice(0, 4))}
+            aria-describedby="birth-year-help"
+            required
+          />
+          <span id="birth-year-help" className="agree">태어난 연도를 네 자리 숫자로 입력해주세요.</span>
         </label>
         <label className="field"><span className="field-label">성별 (선택)</span><select value={form.gender} onChange={(e) => set('gender', e.target.value)} ><option value="">선택해주세요</option>{['여성', '남성', '공개하지 않음'].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
         <label className="field"><span className="field-label">희망 과목 <em>필수</em></span><select value={form.course} onChange={(e) => set('course', e.target.value)} required><option value="">선택해주세요</option>{COURSES.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>

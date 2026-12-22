@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { Check, Copy, Instagram, Loader2, Send } from 'lucide-react'
 import { useContent } from '../lib/siteContent'
 import { trialLesson } from '../trialLesson'
@@ -245,11 +245,14 @@ export default function Apply() {
           고르게 해서, 무엇을 신청하는지 오히려 헷갈렸습니다. */}
       <div className="apply-trial">
         <div className="apply-trial-head">
-          <strong>진단 테스트 겸 시범 수업</strong>
+          <strong>시범 수업</strong>
           <span>{trialLesson.duration} · {trialLesson.price}</span>
         </div>
-        <p>배정된 튜터와 함께 Teamlesson 자체 진단 문제를 풀어 봅니다. 진단은 포털에서 확인할 수 있어요. 사이트에서 혼자 푸는 <Link to="/diagnostic">진단 테스트는 무료</Link>입니다.</p>
-        <p>{trialLesson.refundPolicy}</p>
+        <p className="apply-trial-description">배정된 튜터와 함께 Teamlesson 자체 진단 문제를 풀어 봅니다.</p>
+        <ul className="apply-trial-notes">
+          <li>시범 수업을 마친 뒤 단순 변심에 따른 환불은 제한됩니다.</li>
+          <li><strong>{trialLesson.enrollmentRefund}</strong></li>
+        </ul>
       </div>
 
       {pricing.plans.length > 0 && (

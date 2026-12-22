@@ -1177,9 +1177,26 @@ textarea {
   color: var(--text-on-dark-dim);
 }
 
-.apply-trial p a {
-  color: inherit;
-  text-decoration: underline;
+.apply-trial .apply-trial-description {
+  margin-top: 12px;
+}
+
+.apply-trial-notes {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 14px 0 0 18px;
+  border-top: 1px solid var(--border-dark);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-on-dark-dim);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.apply-trial-notes strong {
+  font-weight: 600;
+  color: var(--text-on-dark);
 }
 
 /* 고른 수업이 한눈에 보이게. */

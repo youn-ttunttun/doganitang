@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, Clock, FileText, Loader2, RotateCcw } from 'lucide-react'
 import { useContent } from '../lib/siteContent'
-import { trialLesson } from '../trialLesson'
 import { pickVerdict, stageLabel, toneOf } from '../diagnostic'
 import { gradeAnswers, loadQuestions, type GradeResult, type LoadedQuestions } from '../lib/diagnosticStore'
 import MathText from '../components/MathText'
@@ -399,12 +398,7 @@ export default function Diagnostic() {
                   상담을 따로 권해서 무엇을 눌러야 할지 헷갈렸습니다. */}
               <div className="quiz-upsell">
                 <h2>진단 테스트 겸 시범 수업</h2>
-                <p className="quiz-upsell-price">
-                  <strong>{trialLesson.price}</strong>
-                  <span>{trialLesson.duration}</span>
-                </p>
                 <p>사이트 진단 테스트는 무료입니다. 시범 수업에서는 배정된 튜터와 함께 진단 문제를 풀고 어디서부터 시작할지 찾습니다.</p>
-                <p>{trialLesson.enrollmentRefund}</p>
                 <Link className="btn btn-primary btn-lg btn-block" to="/apply">
                   시범 수업 신청하기
                   <ArrowRight size={18} />

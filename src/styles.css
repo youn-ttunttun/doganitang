@@ -3830,26 +3830,6 @@ textarea {
   color: var(--brand-on-dark);
 }
 
-.quiz-upsell-price {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.quiz-upsell-price strong {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  color: var(--text-on-dark);
-  font-variant-numeric: tabular-nums;
-}
-
-.quiz-upsell-price span {
-  font-size: 13.5px;
-  color: var(--text-on-dark-dim);
-}
-
 .quiz-upsell-note {
   margin-top: 14px;
   font-size: 12.5px;

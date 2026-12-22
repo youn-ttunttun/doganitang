@@ -16,8 +16,7 @@ const GRADES = ['고1', '고2', '고3', 'N수', '중등', '자퇴', '기타: 직
 const COURSES = ['Pre (기초부터)', '대수', '미적분1', '아직 모르겠어요']
 const DAYS = ['월', '화', '수', '목', '금', '토', '일']
 const TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/
-const BIRTH_YEARS = Array.from({ length: 22 }, (_, index) => 2005 + index)
-const EARLIER_BIRTH_YEARS = Array.from({ length: 55 }, (_, index) => 2004 - index)
+const BIRTH_YEARS = Array.from({ length: new Date().getFullYear() - 1950 + 1 }, (_, index) => 1950 + index)
 
 /** 어디서 보고 왔는지. 홍보를 어디에 더 쓸지 정하는 근거가 됩니다. */
 const SOURCES = ['인스타그램', '지인 소개', '검색(네이버·구글)', '학교·학원', '기타']
@@ -278,9 +277,6 @@ export default function Apply() {
           <select value={form.birthYear} onChange={(e) => set('birthYear', e.target.value)} required>
             <option value="">선택해주세요</option>
             {BIRTH_YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
-            <optgroup label="2004년 이전">
-              {EARLIER_BIRTH_YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
-            </optgroup>
           </select>
         </label>
         <label className="field"><span className="field-label">성별 (선택)</span><select value={form.gender} onChange={(e) => set('gender', e.target.value)} ><option value="">선택해주세요</option>{['여성', '남성', '공개하지 않음'].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>

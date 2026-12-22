@@ -11,7 +11,7 @@ import {
 } from '../lib/applications'
 import Section from './Section'
 import { AvailabilityGrid, StepPanel, StyleQuestions, focusStep, invalidStep, readAnswers } from './intake/fields'
-import { readStudentProfile, selectedWindows } from '../lib/intake-profile'
+import { days, readStudentProfile, selectedWindows } from '../lib/intake-profile'
 import './intake/intake.css'
 import { guestIntake, guestIntakeOrigin, type GuestReceipt, type PhoneChallenge } from '../lib/guest-intake'
 
@@ -344,6 +344,12 @@ export default function Apply() {
           preferredDays={preferredDays} onPreferredDays={setPreferredDays} />,
         <StyleQuestions />,
         <>
+        <details className="consent-details"><summary>작성한 신청 내용 보기</summary>
+          <p>{form.name} · {form.grade} · {form.course} · {form.plan || '희망 수업 미정'}</p>
+          <p>학생 연락처 · {form.contact}</p>
+          {form.guardianContact && <p>학부모 연락처 · {form.guardianContact}</p>}
+          <p>가능 시간 · {availability.map(slot => `${days[slot.day - 1]} ${slot.start}–${slot.end}`).join(" · ")}</p>
+        </details>
         <label className="agree"><input type="checkbox" checked={form.tuitionConfirmed} onChange={(e) => set('tuitionConfirmed', e.target.checked)} required /><span>수강료 정보를 확인하셨습니까? (필수)</span></label>
         <details className="apply-terms apply-payment-highlight"><summary className="field-label">정규 수업 결제·환불 안내</summary><ul><li>정규 수강료는 <strong>4주 단위로 수업 시작 전 계좌이체</strong>합니다.</li><li>중단 전에 미리 알려주시면 <strong>사유와 관계없이 중단</strong>할 수 있습니다.</li><li>중단 시 납부 금액에서 <strong>실제로 진행한 수업분만 공제</strong>하고 나머지를 환불합니다. 별도 중단 위약금은 없습니다.</li></ul></details><label className="agree"><input type="checkbox" checked={form.paymentTermsAgreed} onChange={e=>set('paymentTermsAgreed',e.target.checked)} required /><span>정규 수업 등록 시 적용되는 결제·환불 조건을 확인하고 동의합니다. (필수)</span></label>
         <label className="agree"><input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} required /><span>개인정보 수집·이용에 동의합니다. (필수)</span></label>

@@ -1,4 +1,4 @@
-export const storyIntroduction = '<중하위권을 위한 최적의 수학 수업>을 드립니다.'
+export const storyIntroduction = '중하위권을 위한 <최적의 수학 수업>을 드립니다.'
 export const storyComparisonTitle = '수학 수업을 고르는 <네 가지 기준>'
 export const storyComparisonIntro = '온라인 화상 수업을 고를 때 다음 네 가지를 확인해 보세요.'
 export const storyComparisonClosing = '위 기준을 바탕으로 수업 방식과 비용을 비교해 보세요.'

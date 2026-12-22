@@ -150,6 +150,9 @@ export function reviewSavedSiteCopy(content: SiteContent): SiteContent {
       cta: storyManifesto.cta.replace(
         '가장 낮은 가격에 <중하위권을 위한 최적의 수학 수업>을 드립니다.',
         storyIntroduction,
+      ).replace(
+        '자체 교재로 <중하위권을 위한 1:1 수학 수업>을 진행합니다.',
+        storyIntroduction,
       ),
       chapters: storyManifesto.chapters.map((chapter) => ({
         ...chapter,

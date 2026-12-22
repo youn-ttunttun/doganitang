@@ -2,6 +2,19 @@ import type { SiteContent } from '../content'
 import { storyComparisonClosing, storyComparisonIntro, storyComparisonTitle, storyIntroduction } from '../storyManifesto'
 import { trialLesson } from '../trialLesson'
 
+const trialPriceDetails = '시범 수업 요금과 환불 조건은 신청서에서 확인할 수 있습니다.'
+
+function reviewTrialCopy(copy: string) {
+  const priorDescription = '사이트에서 혼자 푸는 진단 테스트는 무료입니다. 튜터와 함께하는 진단 테스트 겸 시범 수업은 '
+    + trialLesson.duration + ' ' + trialLesson.price + '입니다.'
+  return copy
+    .replaceAll(priorDescription, trialLesson.description)
+    .replaceAll(trialLesson.refundPolicy, trialPriceDetails)
+    .replaceAll(trialLesson.enrollmentRefund, '정규 수업에 등록하면 납부하신 시범 수업비를 전액 환급합니다.')
+    .replace(/무료\s+시범\s*수업\s*\(40\s*분\)/g, '시범 수업')
+    .replace(/(시범\s*수업)\s*\(40\s*분\s*(?:[,·]\s*(?:무료|28[,. ]?000\s*원|2만\s*8천\s*원))?\)/g, '$1')
+}
+
 const hourlyRates: Record<string, { price: string; previous: string; current: string }> = {
   '주 1회': { price: '195,000원', previous: '시간당 약 24,000원', current: '시간당 약 24,400원' },
   '주 2회': { price: '375,000원', previous: '시간당 약 23,500원', current: '시간당 약 23,400원' },
@@ -79,12 +92,7 @@ export function reviewSavedSiteCopy(content: SiteContent): SiteContent {
           '사이트의 무료 진단 테스트로 현재 상태를 먼저 확인하실 수 있습니다.',
         )
         .replace('진단 테스트 및 상담을 받아보시면 되겠습니다.', '사이트의 무료 진단 테스트를 먼저 풀어 보세요.')
-      return {
-        ...faq,
-        a: answer.includes(trialLesson.description) && !answer.includes(trialLesson.enrollmentRefund)
-          ? `${answer}\n\n${trialLesson.refundPolicy}`
-          : answer,
-      }
+      return { ...faq, q: reviewTrialCopy(faq.q), a: reviewTrialCopy(answer) }
     }),
     pricing: {
       ...pricing,
@@ -98,10 +106,10 @@ export function reviewSavedSiteCopy(content: SiteContent): SiteContent {
           ? { ...plan, hourly: rate.current }
           : plan
       }),
-      notes: pricing.notes.map((note) => note.replace(
+      notes: pricing.notes.map((note) => reviewTrialCopy(note.replace(
         '진단 테스트는 무료입니다. 시범 수업(40분, 무료)에서 시작점을 정한 뒤 등록합니다.',
         trialLesson.description,
-      )),
+      ))),
     },
     process: {
       ...process,
@@ -110,8 +118,8 @@ export function reviewSavedSiteCopy(content: SiteContent): SiteContent {
         .replace('웹사이트의 진단 테스트에 응시한', '웹사이트의 무료 진단 테스트에 응시한'),
       steps: process.steps.map((step) => ({
         ...step,
-        title: step.title.replace('무료 시범 수업(40분)', `진단 테스트 겸 시범 수업(${trialLesson.duration} · ${trialLesson.price})`),
-        desc: step.desc?.replace('Teamlesson의 비대면 수업 플랫폼으로 진행됩니다.', 'Teamlesson의 플랫폼에서 1:1 화상 수업으로 진행합니다.'),
+        title: reviewTrialCopy(step.title),
+        desc: step.desc && reviewTrialCopy(step.desc.replace('Teamlesson의 비대면 수업 플랫폼으로 진행됩니다.', 'Teamlesson의 플랫폼에서 1:1 화상 수업으로 진행합니다.')),
       })),
     },
     positioning: {
@@ -169,10 +177,10 @@ export function reviewSavedSiteCopy(content: SiteContent): SiteContent {
     },
     apply: {
       ...apply,
-      sub: apply.sub.replace(
+      sub: reviewTrialCopy(apply.sub.replace(
         '40분 시범 수업(무료)에서 튜터와 같이 문제를 풀어 보고 시작점을 찾습니다.',
         trialLesson.description,
-      ),
+      )),
     },
   }
 }

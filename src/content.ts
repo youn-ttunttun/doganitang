@@ -160,7 +160,7 @@ export const faqs = [
   },
   {
     q: '수강료는 어떻게 내나요?',
-    a: `수강료는 계좌이체로 받습니다. 자세한 결제 시점은 상담 때 안내드립니다. ${trialLesson.description} ${trialLesson.refundPolicy}`,
+    a: `수강료는 계좌이체로 받습니다. 자세한 결제 시점은 상담 때 안내드립니다. ${trialLesson.description} 시범 수업 요금과 환불 조건은 신청서에서 확인할 수 있습니다.`,
   },
   {
     q: '문의는 어디로 하면 되나요?',
@@ -264,7 +264,7 @@ export const process = {
   steps: [
     { title: '신청', desc: '웹사이트에서 신청서를 작성해주세요.' },
     {
-      title: `진단 테스트 겸 시범 수업(${trialLesson.duration} · ${trialLesson.price})`,
+      title: '진단 테스트 겸 시범 수업',
       desc: '배정된 튜터와 함께 문제를 풀어보고 약점을 진단합니다.\nTeamlesson의 플랫폼에서 1:1 화상 수업으로 진행합니다.',
     },
     { title: '수업 등록 여부 결정', desc: '정규 수업이 성사된다면, 일정을 협의하고 시작합니다.' },

@@ -8,9 +8,10 @@ function reviewTrialCopy(copy: string) {
   const priorDescription = '사이트에서 혼자 푸는 진단 테스트는 무료입니다. 튜터와 함께하는 진단 테스트 겸 시범 수업은 '
     + trialLesson.duration + ' ' + trialLesson.price + '입니다.'
   return copy
+    .replace(/정규 수업에 등록(?:하면|하시면) 납부하신 시범 수업비(?: [0-9,]+원(?:을)?)?(?:를|을)? 전액 환급합니다\./g, '')
+    .replace(/28,?000원|2만\s*8천\s*원/g, trialLesson.price)
     .replaceAll(priorDescription, trialLesson.description)
     .replaceAll(trialLesson.refundPolicy, trialPriceDetails)
-    .replaceAll(trialLesson.enrollmentRefund, '정규 수업에 등록하면 납부하신 시범 수업비를 전액 환급합니다.')
     .replace(/무료\s+시범\s*수업\s*\(40\s*분\)/g, '시범 수업')
     .replace(/(시범\s*수업)\s*\(40\s*분\s*(?:[,·]\s*(?:무료|28[,. ]?000\s*원|2만\s*8천\s*원))?\)/g, '$1')
 }

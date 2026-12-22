@@ -4734,3 +4734,27 @@ textarea {
     font-weight: 400;
   }
 }
+
+/* 정규 수업 결제 동의는 다른 선택 동의보다 또렷하게 구분합니다. */
+.apply-payment-highlight {
+  padding: 18px;
+  border: 1px solid var(--brand-on-dark);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--brand) 18%, transparent);
+}
+.apply-payment-highlight .agree {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-dark);
+  font-weight: 600;
+  color: var(--text-on-dark);
+}
+.apply-form .consent-details summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.apply-form .consent-details p {
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}

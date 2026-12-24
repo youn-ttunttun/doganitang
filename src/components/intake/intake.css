@@ -36,7 +36,7 @@
 .intake-grid thead { background: var(--intake-fill); color: var(--intake-text); }
 .intake-grid th { height: 33px; font-size: .76rem; font-variant-numeric: tabular-nums; }
 .intake-grid thead th:first-child { width: 44px; }
-.intake-grid button { width: 100%; min-height: 34px; display: block; background: none; border: 0; cursor: pointer; color: var(--intake-text); user-select: none; }
+.intake-grid button { width: 100%; min-height: 34px; display: block; background: none; border: 0; cursor: pointer; color: var(--intake-text); touch-action: manipulation; user-select: none; }
 .intake-grid button[aria-pressed="true"] { color: white; background: var(--brand); border-radius: 4px; }
 .intake-hours-summary { overflow-wrap: anywhere; }
 .intake-hours-summary strong,.intake-schedule-option > span { color: var(--intake-text); }

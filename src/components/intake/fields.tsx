@@ -49,6 +49,7 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
   const selected = periods[period];
   const drag = useRef<{ start: number; value: boolean; initial: ReadonlySet<number> } | null>(null);
   const grid = useRef<HTMLDivElement>(null);
+  const handledByMouseDrag = useRef(false);
   const slots = selectedWindows(cells);
   const availableDays = Array.from(new Set(slots.map(slot => slot.day)));
   const update = (next: Set<number>) => {
@@ -77,7 +78,8 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
   }
 
   function startDrag(event: ReactPointerEvent<HTMLButtonElement>, cell: number) {
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    handledByMouseDrag.current = event.pointerType === "mouse" && event.button === 0;
+    if (!handledByMouseDrag.current) return;
     event.preventDefault();
     event.currentTarget.focus({ preventScroll: true });
     grid.current?.setPointerCapture(event.pointerId);
@@ -104,7 +106,7 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
 
   const activePeriods = allowsLate ? periods : periods.slice(0, 3);
   return <div className="intake-schedule">
-    <p>가능한 칸을 누르거나 드래그해 선택하세요.</p>
+    <p>가능한 칸을 눌러 선택하세요. 마우스로 드래그할 수도 있어요.</p>
     <div className="intake-grid-tools">
       <div role="group" aria-label="시간대">
         {activePeriods.map((item, index) => <button key={item.label} type="button" className="intake-chip" aria-pressed={period === index} onClick={() => setPeriod(index)}>{item.label}</button>)}
@@ -125,7 +127,9 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
               aria-label={`${day}요일 ${clock(row * 30)}–${clock((row + 1) * 30)}`}
               aria-pressed={cells.has(cell)} onPointerDown={event => startDrag(event, cell)}
               onKeyDown={event => moveFocus(event, index, row)} onClick={event => {
-                if (event.detail > 0 && "pointerType" in event.nativeEvent && event.nativeEvent.pointerType === "mouse") return;
+                // Some mobile browsers report a tap's click as a mouse event.
+                // Skip only clicks already handled by the mouse drag.
+                if (event.detail > 0 && handledByMouseDrag.current) return;
                 const next = new Set(cells);
                 if (next.has(cell)) next.delete(cell); else next.add(cell);
                 update(next);

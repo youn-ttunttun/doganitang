@@ -32,11 +32,13 @@ export function focusStep(form: HTMLFormElement, error = false) {
   });
 }
 
-const periods = [
-  { label: "오전", lo: 12, hi: 24 }, { label: "오후", lo: 24, hi: 34 },
-  { label: "저녁", lo: 34, hi: 44 }, { label: "심야", lo: 44, hi: 48 },
-  { label: "새벽", lo: 0, hi: 12 },
+const daytimePeriods = [
+  { label: "오전", ranges: [[12, 24]] },
+  { label: "오후", ranges: [[24, 34]] },
+  { label: "저녁", ranges: [[34, 44]] },
 ];
+const evening = daytimePeriods[2];
+const latePeriod = { label: "심야", ranges: [[44, 48], [0, 8]] };
 
 type GridProps = {
   cells: ReadonlySet<number>; onCells: (next: Set<number>) => void;
@@ -45,9 +47,10 @@ type GridProps = {
 };
 
 export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, preferredDays, onPreferredDays }: GridProps) {
-  const [period, setPeriod] = useState(2);
-  const [activeDay, setActiveDay] = useState(0);
-  const selected = periods[period];
+  const [period, setPeriod] = useState(evening);
+  const rows = period.ranges.flatMap(([start, end]) =>
+    Array.from({ length: end - start }, (_, offset) => start + offset));
+  const isLatePeriod = period === latePeriod;
   const drag = useRef<{ start: number; value: boolean; initial: ReadonlySet<number> } | null>(null);
   const grid = useRef<HTMLDivElement>(null);
   const handledByMouseDrag = useRef(false);
@@ -66,9 +69,12 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
     const { start, value, initial } = drag.current;
     const next = new Set(initial);
     const days = [Math.floor(start / 48), Math.floor(end / 48)].sort((a, b) => a - b);
-    const rows = [start % 48, end % 48].sort((a, b) => a - b);
+    const startRow = rows.indexOf(start % 48);
+    const endRow = rows.indexOf(end % 48);
+    if (startRow === -1 || endRow === -1) return;
+    const selectedRows = rows.slice(Math.min(startRow, endRow), Math.max(startRow, endRow) + 1);
     for (let day = days[0]; day <= days[1]; day++) {
-      for (let row = rows[0]; row <= rows[1]; row++) {
+      for (const row of selectedRows) {
         const cell = day * 48 + row;
         if (allowsLate || !isLateCell(cell)) {
           if (value) next.add(cell); else next.delete(cell);
@@ -99,40 +105,42 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
     const offset = offsets[event.key];
     if (!offset) return;
     event.preventDefault();
-    const nextDay = day + offset[0], nextRow = row + offset[1];
-    if (nextDay >= 0 && nextDay < 7 && nextRow >= selected.lo && nextRow < selected.hi) {
+    const nextDay = day + offset[0], nextRow = rows[rows.indexOf(row) + offset[1]];
+    if (nextDay >= 0 && nextDay < 7 && nextRow !== undefined) {
       grid.current?.querySelector<HTMLButtonElement>(`[data-cell="${nextDay * 48 + nextRow}"]`)?.focus();
     }
   }
 
-  const activePeriods = allowsLate ? periods : periods.slice(0, 3);
+  const activePeriods = allowsLate ? [...daytimePeriods, latePeriod] : daytimePeriods;
   return <div className="intake-schedule">
     <p>가능한 시간을 30분 단위로 선택하세요. <span className="intake-drag-hint">마우스로 드래그할 수도 있어요.</span></p>
+    <label className="intake-schedule-option intake-late-toggle"><span>심야 수업 가능 <span className="intake-legend-note">(22:00–04:00)</span></span>
+      <input type="checkbox" checked={allowsLate} onChange={event => {
+        const allowed = event.target.checked;
+        if (!allowed) {
+          update(new Set([...cells].filter(cell => !isLateCell(cell))));
+          if (isLatePeriod) setPeriod(evening);
+        }
+        onAllowsLate(allowed);
+      }} />
+    </label>
     <div className="intake-grid-tools">
       <div role="group" aria-label="시간대">
-        {activePeriods.map((item, index) => <button key={item.label} type="button" className="intake-chip" aria-pressed={period === index} onClick={() => setPeriod(index)}>{item.label}</button>)}
+        {activePeriods.map(item => <button key={item.label} type="button" className="intake-chip" aria-pressed={period === item} onClick={() => setPeriod(item)}>{item.label}</button>)}
       </div>
       <button type="button" className="intake-clear" onClick={() => update(new Set())} disabled={!cells.size}>전체 해제</button>
     </div>
-    <div className="intake-day-picker" role="group" aria-label="시간을 선택할 요일">
-      {days.map((day, index) =>
-        <button key={day} type="button" className="intake-chip" aria-label={`${day}요일`}
-          aria-pressed={activeDay === index} onClick={() => setActiveDay(index)}>{day}</button>
-      )}
-    </div>
+    {isLatePeriod && <p>자정 이후는 해당 날짜의 요일을 선택해 주세요. 월요일 밤 12시 이후라면 화요일 칸이에요.</p>}
     <div ref={grid} className="intake-grid" onPointerMove={moveDrag}
       onLostPointerCapture={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
       <table aria-label="매주 가능 시간 (한국 시간, 30분 단위)">
-        <thead><tr><th scope="col">시간 (KST)</th>{days.map((day, index) =>
-          <th scope="col" key={day} data-active-day={index === activeDay}>{day}<span className="intake-day-suffix">요일</span></th>
-        )}</tr></thead>
-        <tbody>{Array.from({ length: selected.hi - selected.lo }, (_, offset) => {
-          const row = selected.lo + offset;
+        <thead><tr><th scope="col">시간 (KST)</th>{days.map(day => <th scope="col" key={day}>{day}</th>)}</tr></thead>
+        <tbody>{rows.map((row, offset) => {
           const timeRange = `${clock(row * 30)}–${clock((row + 1) * 30)}`;
           const initialFocus = offset === 0;
-          return <tr key={row}><th scope="row">{timeRange}</th>{days.map((day, index) => {
+          return <tr key={row} data-hour-start={row % 2 === 0}><th scope="row">{timeRange}</th>{days.map((day, index) => {
             const cell = index * 48 + row;
-            return <td key={day} data-active-day={index === activeDay}><button type="button" data-cell={cell}
+            return <td key={day}><button type="button" data-cell={cell}
               tabIndex={initialFocus ? 0 : -1}
               aria-label={`${day}요일 ${timeRange}`}
               aria-pressed={cells.has(cell)} onPointerDown={event => startDrag(event, cell)}
@@ -158,16 +166,6 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
           onPreferredDays(preferredDays.includes(day) ? preferredDays.filter(d => d !== day) : [...preferredDays, day])}>{days[day - 1]}</button>)}
       </div>
     </div>}
-    <label className="intake-schedule-option">심야 수업 가능
-      <input type="checkbox" checked={allowsLate} onChange={event => {
-        const allowed = event.target.checked;
-        if (!allowed) {
-          update(new Set([...cells].filter(cell => !isLateCell(cell))));
-          if (period >= 3) setPeriod(2);
-        }
-        onAllowsLate(allowed);
-      }} />
-    </label>
   </div>;
 }
 

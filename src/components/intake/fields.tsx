@@ -46,6 +46,7 @@ type GridProps = {
 
 export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, preferredDays, onPreferredDays }: GridProps) {
   const [period, setPeriod] = useState(2);
+  const [activeDay, setActiveDay] = useState(0);
   const selected = periods[period];
   const drag = useRef<{ start: number; value: boolean; initial: ReadonlySet<number> } | null>(null);
   const grid = useRef<HTMLDivElement>(null);
@@ -106,24 +107,32 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
 
   const activePeriods = allowsLate ? periods : periods.slice(0, 3);
   return <div className="intake-schedule">
-    <p>가능한 시간을 30분 단위로 선택하세요. 마우스로 드래그할 수도 있어요.</p>
+    <p>가능한 시간을 30분 단위로 선택하세요. <span className="intake-drag-hint">마우스로 드래그할 수도 있어요.</span></p>
     <div className="intake-grid-tools">
       <div role="group" aria-label="시간대">
         {activePeriods.map((item, index) => <button key={item.label} type="button" className="intake-chip" aria-pressed={period === index} onClick={() => setPeriod(index)}>{item.label}</button>)}
       </div>
       <button type="button" className="intake-clear" onClick={() => update(new Set())} disabled={!cells.size}>전체 해제</button>
     </div>
+    <div className="intake-day-picker" role="group" aria-label="시간을 선택할 요일">
+      {days.map((day, index) =>
+        <button key={day} type="button" className="intake-chip" aria-label={`${day}요일`}
+          aria-pressed={activeDay === index} onClick={() => setActiveDay(index)}>{day}</button>
+      )}
+    </div>
     <div ref={grid} className="intake-grid" onPointerMove={moveDrag}
       onLostPointerCapture={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
       <table aria-label="매주 가능 시간 (한국 시간, 30분 단위)">
-        <thead><tr><th scope="col">시간 (KST)</th>{days.map(day => <th scope="col" key={day}>{day}</th>)}</tr></thead>
+        <thead><tr><th scope="col">시간 (KST)</th>{days.map((day, index) =>
+          <th scope="col" key={day} data-active-day={index === activeDay}>{day}<span className="intake-day-suffix">요일</span></th>
+        )}</tr></thead>
         <tbody>{Array.from({ length: selected.hi - selected.lo }, (_, offset) => {
           const row = selected.lo + offset;
           const timeRange = `${clock(row * 30)}–${clock((row + 1) * 30)}`;
           const initialFocus = offset === 0;
           return <tr key={row}><th scope="row">{timeRange}</th>{days.map((day, index) => {
             const cell = index * 48 + row;
-            return <td key={day}><button type="button" data-cell={cell}
+            return <td key={day} data-active-day={index === activeDay}><button type="button" data-cell={cell}
               tabIndex={initialFocus ? 0 : -1}
               aria-label={`${day}요일 ${timeRange}`}
               aria-pressed={cells.has(cell)} onPointerDown={event => startDrag(event, cell)}

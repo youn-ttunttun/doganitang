@@ -35,9 +35,33 @@
 .intake-grid th,.intake-grid td { padding: 0; text-align: center; border: 1px solid var(--intake-line); }
 .intake-grid thead { background: var(--intake-fill); color: var(--intake-text); }
 .intake-grid th { height: 33px; font-size: .76rem; font-variant-numeric: tabular-nums; }
-.intake-grid thead th:first-child { width: 44px; }
+.intake-grid thead th:first-child { width: 78px; }
+.intake-grid th[scope="row"] { white-space: nowrap; font-size: .72rem; }
+.intake-legend-note { color: var(--intake-muted); font-size: .88em; font-weight: 400; }
 .intake-grid button { width: 100%; min-height: 34px; display: block; background: none; border: 0; cursor: pointer; color: var(--intake-text); touch-action: manipulation; user-select: none; }
 .intake-grid button[aria-pressed="true"] { color: white; background: var(--brand); border-radius: 4px; }
+.intake-day-picker,.intake-day-suffix { display: none; }
+
+@media (max-width: 560px), (hover: none) and (pointer: coarse) {
+  .intake-drag-hint { display: none; }
+  .intake-day-picker { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .intake-day-picker button { min-width: 0; min-height: 44px; padding-inline: 0; font-size: .88rem; }
+  .intake-day-picker button[aria-pressed="true"] { font-weight: 700; }
+  .intake-grid table { min-width: 0; }
+  .intake-grid [data-active-day="false"] { display: none; }
+  .intake-day-suffix { display: inline; }
+  .intake-grid thead th:first-child { width: 43%; }
+  .intake-grid th[scope="row"] { font-size: .84rem; }
+  .intake-grid td { padding: 3px; }
+  .intake-grid td button {
+    min-height: 44px;
+    border: 1px solid var(--intake-line);
+    border-radius: 6px;
+    background: var(--intake-fill);
+  }
+  .intake-grid td button[aria-pressed="true"] { border-color: transparent; border-radius: 6px; }
+}
+
 .intake-hours-summary { overflow-wrap: anywhere; }
 .intake-hours-summary strong,.intake-schedule-option > span { color: var(--intake-text); }
 .intake-hours-summary > div > span { color: var(--intake-blue); font-weight: 700; }

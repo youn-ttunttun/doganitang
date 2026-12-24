@@ -21,8 +21,8 @@ export const styleChoices = {
 } as const;
 
 export const goals = {
-  math_study_plan: "내신·수능 수학 학습계획",
-  early_admission_math_planning: "학생부종합전형 관련 수학 활동·학습계획",
+  math_study_plan: "내신과 수능 대비 수학 학습 계획",
+  early_admission_math_planning: "학생부종합전형 관련 수학 활동과 학습 계획",
   cross_subject_time: "다른 과목과의 학습 시간 배분",
 } as const;
 

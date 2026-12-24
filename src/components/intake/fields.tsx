@@ -106,7 +106,7 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
 
   const activePeriods = allowsLate ? periods : periods.slice(0, 3);
   return <div className="intake-schedule">
-    <p>가능한 칸을 눌러 선택하세요. 마우스로 드래그할 수도 있어요.</p>
+    <p>가능한 시간을 30분 단위로 선택하세요. 마우스로 드래그할 수도 있어요.</p>
     <div className="intake-grid-tools">
       <div role="group" aria-label="시간대">
         {activePeriods.map((item, index) => <button key={item.label} type="button" className="intake-chip" aria-pressed={period === index} onClick={() => setPeriod(index)}>{item.label}</button>)}
@@ -115,16 +115,17 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
     </div>
     <div ref={grid} className="intake-grid" onPointerMove={moveDrag}
       onLostPointerCapture={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
-      <table aria-label="매주 가능 시간 · 한국 시간 · 30분 단위">
-        <thead><tr><th scope="col">KST</th>{days.map(day => <th scope="col" key={day}>{day}</th>)}</tr></thead>
+      <table aria-label="매주 가능 시간 (한국 시간, 30분 단위)">
+        <thead><tr><th scope="col">시간 (KST)</th>{days.map(day => <th scope="col" key={day}>{day}</th>)}</tr></thead>
         <tbody>{Array.from({ length: selected.hi - selected.lo }, (_, offset) => {
           const row = selected.lo + offset;
+          const timeRange = `${clock(row * 30)}–${clock((row + 1) * 30)}`;
           const initialFocus = offset === 0;
-          return <tr key={row}><th scope="row">{clock(row * 30)}</th>{days.map((day, index) => {
+          return <tr key={row}><th scope="row">{timeRange}</th>{days.map((day, index) => {
             const cell = index * 48 + row;
             return <td key={day}><button type="button" data-cell={cell}
               tabIndex={initialFocus ? 0 : -1}
-              aria-label={`${day}요일 ${clock(row * 30)}–${clock((row + 1) * 30)}`}
+              aria-label={`${day}요일 ${timeRange}`}
               aria-pressed={cells.has(cell)} onPointerDown={event => startDrag(event, cell)}
               onKeyDown={event => moveFocus(event, index, row)} onClick={event => {
                 // Some mobile browsers report a tap's click as a mouse event.
@@ -140,7 +141,7 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
     </div>
     <div className="intake-hours-summary" aria-live="polite">
       <div><strong>선택한 시간</strong><span>{availableDays.length}일 선택</span></div>
-      <p>{slots.length ? slots.map(slot => `${days[slot.day - 1]} ${slot.start}–${slot.end}`).join(" · ") : "아직 선택한 시간이 없어요."}</p>
+      <p>{slots.length ? slots.map(slot => `${days[slot.day - 1]} ${slot.start}–${slot.end}`).join(", ") : "아직 선택한 시간이 없어요."}</p>
     </div>
     {preferredDays && onPreferredDays && !!availableDays.length && <div className="intake-schedule-option">
       <span>선호 요일 (선택)</span><div role="group" aria-label="선호 요일">
@@ -183,7 +184,7 @@ export function StyleQuestions({ tutor = false }: { tutor?: boolean }) {
       {!tutor && <label><input type="radio" name={field} value="any" required />상관없어요</label>}
     </fieldset>)}
     <fieldset className="intake-choices">
-      <legend>{tutor ? "추가로 지도할 수 있는 범위 (선택 · 복수)" : "함께 받고 싶은 추가 지도 (선택)"}</legend>
+      <legend>{tutor ? <>추가로 지도할 수 있는 범위 <span className="intake-legend-note">(선택 항목, 복수 선택 가능)</span></> : <>함께 받고 싶은 추가 지도 <span className="intake-legend-note">(선택)</span></>}</legend>
       {Object.entries(goals).map(([id, label]) => <label key={id}><input type={tutor ? "checkbox" : "radio"} name="goal" value={id} />{label}</label>)}
       {!tutor && <label><input type="radio" name="goal" value="none" />추가 지도 필요 없어요</label>}
     </fieldset>

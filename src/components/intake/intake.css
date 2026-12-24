@@ -35,7 +35,9 @@
 .intake-grid th,.intake-grid td { padding: 0; text-align: center; border: 1px solid var(--intake-line); }
 .intake-grid thead { background: var(--intake-fill); color: var(--intake-text); }
 .intake-grid th { height: 33px; font-size: .76rem; font-variant-numeric: tabular-nums; }
-.intake-grid thead th:first-child { width: 44px; }
+.intake-grid thead th:first-child { width: 78px; }
+.intake-grid th[scope="row"] { white-space: nowrap; font-size: .72rem; }
+.intake-legend-note { color: var(--intake-muted); font-size: .88em; font-weight: 400; }
 .intake-grid button { width: 100%; min-height: 34px; display: block; background: none; border: 0; cursor: pointer; color: var(--intake-text); touch-action: manipulation; user-select: none; }
 .intake-grid button[aria-pressed="true"] { color: white; background: var(--brand); border-radius: 4px; }
 .intake-hours-summary { overflow-wrap: anywhere; }

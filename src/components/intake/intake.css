@@ -40,32 +40,25 @@
 .intake-legend-note { color: var(--intake-muted); font-size: .88em; font-weight: 400; }
 .intake-grid button { width: 100%; min-height: 34px; display: block; background: none; border: 0; cursor: pointer; color: var(--intake-text); touch-action: manipulation; user-select: none; }
 .intake-grid button[aria-pressed="true"] { color: white; background: var(--brand); border-radius: 4px; }
-.intake-day-picker,.intake-day-suffix { display: none; }
+.intake-grid th[scope="row"] { background: var(--intake-fill); color: var(--intake-text); }
+.intake-grid [data-hour-start="true"] > * { border-top: 2px solid color-mix(in srgb, var(--intake-muted) 33%, var(--intake-line)); }
+.intake-grid button:active:not([aria-pressed="true"]) { background: var(--intake-choice); }
+.intake-grid button:focus-visible { outline: 2px solid var(--intake-blue); outline-offset: -2px; }
 
 @media (max-width: 560px), (hover: none) and (pointer: coarse) {
   .intake-drag-hint { display: none; }
-  .intake-day-picker { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-  .intake-day-picker button { min-width: 0; min-height: 44px; padding-inline: 0; font-size: .88rem; }
-  .intake-day-picker button[aria-pressed="true"] { font-weight: 700; }
   .intake-grid table { min-width: 0; }
-  .intake-grid [data-active-day="false"] { display: none; }
-  .intake-day-suffix { display: inline; }
-  .intake-grid thead th:first-child { width: 43%; }
-  .intake-grid th[scope="row"] { font-size: .84rem; }
-  .intake-grid td { padding: 3px; }
-  .intake-grid td button {
-    min-height: 44px;
-    border: 1px solid var(--intake-line);
-    border-radius: 6px;
-    background: var(--intake-fill);
-  }
-  .intake-grid td button[aria-pressed="true"] { border-color: transparent; border-radius: 6px; }
+  .intake-grid thead th:first-child { width: clamp(65px, 18vw, 78px); font-size: .67rem; }
+  .intake-grid th { height: 32px; }
+  .intake-grid th[scope="row"] { font-size: .67rem; }
+  .intake-grid button { min-height: 32px; }
 }
 
 .intake-hours-summary { overflow-wrap: anywhere; }
 .intake-hours-summary strong,.intake-schedule-option > span { color: var(--intake-text); }
 .intake-hours-summary > div > span { color: var(--intake-blue); font-weight: 700; }
 .intake-schedule-option { padding-top: .5rem; border-top: 1px solid var(--intake-line); }
+.intake-late-toggle { padding-top: 0; border-top: 0; min-height: 32px; }
 .intake-schedule-option input { appearance: none; width: 36px; height: 22px; border-radius: 14px; margin: 0; cursor: pointer; background: #a6b8ca; }
 .intake-schedule-option input::after { content: ""; display: block; width: 16px; height: 16px; background: white; margin: 3px; border-radius: 50%; }
 .intake-schedule-option input:checked { background: var(--brand); }

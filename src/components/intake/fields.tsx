@@ -34,8 +34,8 @@ export function focusStep(form: HTMLFormElement, error = false) {
 
 const daytimePeriods = [
   { label: "오전", ranges: [[12, 24]] },
-  { label: "오후", ranges: [[24, 34]] },
-  { label: "저녁", ranges: [[34, 44]] },
+  { label: "오후", ranges: [[24, 32]] },
+  { label: "저녁", ranges: [[32, 44]] },
 ];
 const evening = daytimePeriods[2];
 const latePeriod = { label: "심야", ranges: [[44, 48], [0, 8]] };

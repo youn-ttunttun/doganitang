@@ -47,11 +47,12 @@
 
 @media (max-width: 560px), (hover: none) and (pointer: coarse) {
   .intake-drag-hint { display: none; }
+  .intake-grid { margin-inline: -4px; }
   .intake-grid table { min-width: 0; }
   .intake-grid thead th:first-child { width: clamp(65px, 18vw, 78px); font-size: .67rem; }
-  .intake-grid th { height: 32px; }
+  .intake-grid th { height: 36px; }
   .intake-grid th[scope="row"] { font-size: .67rem; }
-  .intake-grid button { min-height: 32px; }
+  .intake-grid button { min-height: 36px; }
 }
 
 .intake-hours-summary { overflow-wrap: anywhere; }

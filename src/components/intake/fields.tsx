@@ -34,11 +34,11 @@ export function focusStep(form: HTMLFormElement, error = false) {
 
 const daytimePeriods = [
   { label: "오전", ranges: [[12, 24]] },
-  { label: "오후", ranges: [[24, 34]] },
-  { label: "저녁", ranges: [[34, 44]] },
+  { label: "오후", ranges: [[24, 32]] },
+  { label: "저녁", ranges: [[32, 46]] },
 ];
 const evening = daytimePeriods[2];
-const latePeriod = { label: "심야", ranges: [[44, 48], [0, 8]] };
+const latePeriod = { label: "심야", ranges: [[46, 48], [0, 8]] };
 
 type GridProps = {
   cells: ReadonlySet<number>; onCells: (next: Set<number>) => void;
@@ -114,7 +114,7 @@ export function AvailabilityGrid({ cells, onCells, allowsLate, onAllowsLate, pre
   const activePeriods = allowsLate ? [...daytimePeriods, latePeriod] : daytimePeriods;
   return <div className="intake-schedule">
     <p>가능한 시간을 30분 단위로 선택하세요. <span className="intake-drag-hint">마우스로 드래그할 수도 있어요.</span></p>
-    <label className="intake-schedule-option intake-late-toggle"><span><strong>심야 수업 가능</strong> <span className="intake-legend-note">(22:00–04:00)</span></span>
+    <label className="intake-schedule-option intake-late-toggle"><span><strong>심야 수업 가능</strong> <span className="intake-legend-note">(23:00–04:00)</span></span>
       <input type="checkbox" checked={allowsLate} onChange={event => {
         const allowed = event.target.checked;
         if (!allowed) {

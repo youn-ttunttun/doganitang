@@ -72,7 +72,7 @@ function baseProfile(input: unknown) {
   const v = record(input);
   if (!v || v.version !== 1 || typeof v.allowsLate !== "boolean" || !validSlots(v.availability)) return null;
   if (v.availability.some(slot => !/:(?:00|30)$/.test(slot.start) || !/:(?:00|30)$/.test(slot.end) ||
-      (!v.allowsLate && (slot.start < "06:00" || slot.end > "22:00")))) return null;
+      (!v.allowsLate && (slot.start < "06:00" || slot.end > "23:00")))) return null;
   return v as Record<string, unknown> & { version: 1; availability: WeeklySlot[]; allowsLate: boolean };
 }
 
@@ -118,5 +118,5 @@ export function selectedWindows(cells: ReadonlySet<number>): WeeklySlot[] {
 
 export function isLateCell(cell: number) {
   const row = cell % 48;
-  return row < 12 || row >= 44;
+  return row < 12 || row >= 46;
 }

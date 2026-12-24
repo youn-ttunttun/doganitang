@@ -1,5 +1,5 @@
 export const courses = {
-  foundation: "Pre (기초부터)", algebra: "대수", calculus: "미적분1",
+  foundation: "Pre (기초부터)", algebra: "대수", calculus: "미적분1", probability_statistics: "확률과 통계",
 } as const;
 
 export const styleChoices = {

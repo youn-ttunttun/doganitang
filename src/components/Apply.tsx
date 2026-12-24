@@ -16,7 +16,7 @@ import './intake/intake.css'
 import { guestIntake, guestIntakeOrigin, type GuestReceipt, type PhoneChallenge } from '../lib/guest-intake'
 
 const GRADES = ['고1', '고2', '고3', 'N수', '중등', '자퇴', '기타: 직장인, 만학도 등']
-const COURSES = ['Pre (기초부터)', '대수', '미적분1', '아직 모르겠어요']
+const COURSES = ['Pre (기초부터)', '대수', '미적분1', '확률과 통계', '아직 모르겠어요']
 const BIRTH_YEARS = Array.from({ length: new Date().getFullYear() - 1950 + 1 }, (_, index) => 1950 + index)
 
 /** 어디서 보고 왔는지. 홍보를 어디에 더 쓸지 정하는 근거가 됩니다. */

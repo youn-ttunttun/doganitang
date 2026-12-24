@@ -1,4 +1,5 @@
 import { getClient, isBackendReady } from './supabase'
+import type { StudentProfile } from './intake-profile'
 
 export { isBackendReady }
 
@@ -7,6 +8,7 @@ export type ApplicationKind = 'trial' | 'consult' | 'diagnostic' | 'detail'
 
 export type ApplicationInput = {
   kind: ApplicationKind
+  matchingProfile?: StudentProfile
   name: string
   contact: string
   guardianContact: string
@@ -39,6 +41,7 @@ export const applicationKindLabel: Record<ApplicationKind, string> = {
 export async function submitApplication(input: ApplicationInput): Promise<void> {
   const row = {
     kind: input.kind,
+    ...(input.matchingProfile ? { matching_profile: input.matchingProfile } : {}),
     name: input.name,
     contact: input.contact,
     guardian_contact: input.guardianContact,
@@ -69,7 +72,7 @@ export async function submitApplication(input: ApplicationInput): Promise<void> 
 
   // DB 에 'trial' 이 아직 허용되지 않았을 때(schema.sql 16번 실행 전) 신청서를
   // 잃지 않도록 예전 값으로 한 번 더 넣습니다. 16번을 실행하면 이 경로는 안 탑니다.
-  if (error?.code === '23514' && row.kind === 'trial') {
+  if (error?.code === '23514' && row.kind === 'trial' && !input.matchingProfile) {
     ;({ error } = await getClient().from('applications').insert({ ...row, kind: 'consult' }))
   }
 

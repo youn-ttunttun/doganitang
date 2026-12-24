@@ -58,7 +58,16 @@
 .intake-hours-summary strong,.intake-schedule-option > span { color: var(--intake-text); }
 .intake-hours-summary > div > span { color: var(--intake-blue); font-weight: 700; }
 .intake-schedule-option { padding-top: .5rem; border-top: 1px solid var(--intake-line); }
-.intake-late-toggle { padding-top: 0; border-top: 0; min-height: 32px; }
+.intake-late-toggle {
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: .5rem;
+  padding-top: 0;
+  border-top: 0;
+  min-height: 32px;
+}
+.intake-late-toggle strong { font-weight: 700; }
+.intake-late-toggle input { flex: none; }
 .intake-schedule-option input { appearance: none; width: 36px; height: 22px; border-radius: 14px; margin: 0; cursor: pointer; background: #a6b8ca; }
 .intake-schedule-option input::after { content: ""; display: block; width: 16px; height: 16px; background: white; margin: 3px; border-radius: 50%; }
 .intake-schedule-option input:checked { background: var(--brand); }
